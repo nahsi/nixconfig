@@ -27,10 +27,10 @@ up:
 upp i:
   nix flake update {{i}}
 
-# Add a signed-in download of Tern to the store and print its hash for pkgs/tern
+# Add a signed-in download of Tern to the store, keep it as a GC root, and print its hash for pkgs/tern
 # usage: just tern ~/Downloads/Tern-0.9.11-linux-x86_64.tar.gz
 tern file:
-  nix-store --add-fixed sha256 {{file}}
+  nix-store --realise "$(nix-store --add-fixed sha256 {{file}})" --add-root .gcroots/tern-source --indirect
   nix hash file --type sha256 --sri {{file}}
 
 history:

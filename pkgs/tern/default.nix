@@ -20,16 +20,16 @@
 }:
 
 let
-  build = "20261102-152242-2ad447b";
+  build = "20261201-103505-efce075";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "tern";
-  version = "0.9.10";
+  version = "0.9.41";
 
   src = requireFile {
     name = "Tern-${finalAttrs.version}-linux-x86_64.tar.gz";
     url = "https://build.stencil.so/d/tern/${build}/Tern-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-W9eCMo3w7iMw809gxAei8CUrrG6AbmINIrdEvOrUxtU=";
+    hash = "sha256-VNRFLkNDpRqSACQvo/TGJynJ7aDhto0lH1JyBI4kZcQ=";
   };
 
   sourceRoot = "tern";
