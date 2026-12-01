@@ -24,10 +24,7 @@
     "gemini"
     "github"
   ];
-  providers = {
-    streamFirstEventTimeoutSeconds = 300;
-    autoThinkingMaxEffort = "high";
-  };
+  providers.autoThinkingMaxEffort = "high";
   retry.fallbackChains = {
     web = [
       "web/exa"
@@ -107,6 +104,7 @@
     enableLsp = true;
     isolation.enabled = true;
     showResolvedModelBadge = true;
+    crossInstance = false;
   };
   plan.enabled = false;
   goal.enabled = false;

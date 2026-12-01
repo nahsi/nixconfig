@@ -214,6 +214,7 @@
       }
       {
         id = "Qwen/Qwen3-TTS";
+        voice = "kai";
         name = "Qwen3 TTS";
         api = "openai-speech";
       }
