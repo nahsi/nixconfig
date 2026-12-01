@@ -51,7 +51,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    omp.url = "github:can1357/oh-my-pi/v19.0.0";
+    omp.url = "github:can1357/oh-my-pi/v19.4.0";
     hermes-agent.url = "github:NousResearch/hermes-agent";
 
     led-matrix-monitoring = {
@@ -95,7 +95,7 @@
         mcp-victorialogs = pkgs.callPackage ./pkgs/mcp-victorialogs { };
         mcp-victoriametrics = pkgs.callPackage ./pkgs/mcp-victoriametrics { };
         wayfinder-maps = pkgs.callPackage ./pkgs/wayfinder-maps { };
-        sendspin = inputs.nixpkgs-unstable.legacyPackages.${system}.callPackage ./pkgs/sendspin { };
+        sendspin = inputs.nixpkgs-unstable.legacyPackages.${system}.python3Packages.sendspin;
         tern = pkgs.callPackage ./pkgs/tern { };
       };
 

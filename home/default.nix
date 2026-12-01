@@ -2,7 +2,7 @@
 {
   imports = [
     inputs.catppuccin.homeModules.catppuccin
-    inputs.nvf.homeManagerModules.default
+    inputs.nvf.homeModules.default
     inputs.nix-index-database.homeModules.default
 
     ./packages.nix
