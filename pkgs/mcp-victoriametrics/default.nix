@@ -1,25 +1,25 @@
 {
   lib,
-  buildGo126Module,
+  buildGo127Module,
   buildNpmPackage,
   fetchFromGitHub,
 }:
 
 let
-  version = "1.20.2";
+  version = "1.22.0";
 
   src = fetchFromGitHub {
     owner = "VictoriaMetrics";
     repo = "mcp-victoriametrics";
     tag = "v${version}";
-    hash = "sha256-7kN7qwsvTL0scfBxMO/nrvikiysUxPY8nSFkhJsgGDM=";
+    hash = "sha256-WgeyoM9ZSgEiU+78ObCFEzDyg2jVnbqqa4SuaICK2Iw=";
   };
 
   web = buildNpmPackage {
     pname = "mcp-victoriametrics-web";
     inherit version src;
     sourceRoot = "${src.name}/web";
-    npmDepsHash = "sha256-Q6Ljqtbwz0pEvUcz8keps8Nr8xzOUusW0zBZq1mkz/Q=";
+    npmDepsHash = "sha256-DToHwJw3sLgnPOcQM/nQAkz65/X6FWRRdS+hEYuTpic=";
     installPhase = ''
       runHook preInstall
       mkdir -p $out
@@ -28,7 +28,7 @@ let
     '';
   };
 in
-buildGo126Module {
+buildGo127Module {
   pname = "mcp-victoriametrics";
   inherit version src;
 
@@ -36,6 +36,7 @@ buildGo126Module {
 
   preBuild = ''
     cp -r ${web} web/dist/
+    make docs-index
   '';
 
   ldflags = [

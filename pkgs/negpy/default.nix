@@ -6,11 +6,11 @@
 
 let
   pname = "negpy";
-  version = "0.69.0";
+  version = "0.71.1";
 
   src = fetchurl {
     url = "https://github.com/marcinz606/NegPy/releases/download/${version}/NegPy-${version}-x86_64.AppImage";
-    hash = "sha256-zFGsLEB2uMkmmc9b2jUO5x2q9ywA728H50pvQspkUf0=";
+    hash = "sha256-SFTDsTqpU5uiUirqY/BO+DYZ7V82811j1wJW2ZfYOWk=";
   };
 
   appimageContents = appimageTools.extractType2 {
