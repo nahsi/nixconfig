@@ -5,8 +5,6 @@
     ./mpv.nix
     ./aerc.nix
     ./kdeconnect.nix
-    ./taskwarrior.nix
-    ./tomat.nix
     ./sendspin.nix
     ./tern.nix
   ];

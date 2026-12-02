@@ -1,30 +1,8 @@
-{
-  inputs,
-  system,
-  pkgs,
-  ...
-}:
-let
-  tomat = inputs.nixpkgs-unstable.legacyPackages.${system}.tomat;
-
-  # TODO: ashell stubs "(pot tooltip)" and "appearance etc" on CustomModuleDef.
-  # If upstream lands tooltip/class support, drop this transform and pass through
-  # tomat's native tooltip + percentage for a full waybar-style pill.
-  pomodoro-pill = pkgs.writeShellApplication {
-    name = "pomodoro-pill";
-    runtimeInputs = [
-      tomat
-      pkgs.taskwarrior3
-      pkgs.python3
-    ];
-    text = "exec python3 ${./pomodoro-pill.py}";
-  };
-in
+{ pkgs, ... }:
 {
   programs.ashell = {
     enable = true;
     systemd.enable = true;
-    package = inputs.nixpkgs-unstable.legacyPackages.${system}.ashell;
 
     settings = {
       logging = {
@@ -43,7 +21,6 @@ in
         ];
         center = [ "MediaPlayer" ];
         right = [
-          "Pomodoro"
           "SystemInfo"
           "KeyboardLayout"
           [
@@ -64,21 +41,6 @@ in
         menu_visualizer = true;
         visualizer_framerate = 30;
       };
-
-      CustomModule = [
-        {
-          name = "Pomodoro";
-          icon = "🍅";
-          listen_cmd = "${pomodoro-pill}/bin/pomodoro-pill";
-          command = "${tomat}/bin/tomat toggle";
-          icons = {
-            "^work" = "🍅";
-            "^idle" = "🍅";
-            "^break" = "🍵";
-            "^long-break" = "🍵";
-          };
-        }
-      ];
 
       workspaces = {
         indicator_format = "NameAndIcons";
