@@ -1,12 +1,17 @@
 _: {
   catppuccin = {
     enable = true;
+    autoEnable = true;
+    qutebrowser.plainLook = true;
     flavor = "mocha";
     accent = "lavender";
     cursors.enable = true;
   };
 
-  home.pointerCursor.size = 32;
+  home.pointerCursor = {
+    enable = true;
+    size = 32;
+  };
 
   gtk = {
     enable = true;

@@ -172,21 +172,7 @@
           (lib.generators.mkLuaInline ''
             function(data)
               local name = tostring(data):match("HL%.Monitor%(%d+:([^)]+)%)")
-              if name == "eDP-1" then return end
-
-              local function read(path)
-                local f = io.open(path, "r")
-                if not f then return "" end
-                local s = f:read("*a")
-                f:close()
-                return s
-              end
-
-              local lid_closed = read("/proc/acpi/button/lid/LID0/state"):match("closed")
-              local on_ac = read("/sys/class/power_supply/ACAD/online"):match("1")
-              if lid_closed and not on_ac then
-                hl.exec_cmd("systemctl suspend-then-hibernate")
-              end
+              if name ~= "eDP-1" then hl.exec_cmd("undock-suspend") end
             end
           '')
         ];

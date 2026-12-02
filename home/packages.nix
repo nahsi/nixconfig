@@ -8,6 +8,9 @@ let
   localPkgs = inputs.self.packages."${system}";
 in
 {
+  programs.devenv.enable = true;
+  home.sessionVariables.KROKI_ENDPOINT = "https://kroki.nahsi.dev";
+
   home.packages = [
     localPkgs.kroki-cli
     localPkgs.negpy
@@ -33,7 +36,6 @@ in
     nix-output-monitor
     nix-update
     nixos-generators
-    devenv
 
     # devops
     awscli2
@@ -59,8 +61,10 @@ in
     wl-clipboard
     brightnessctl
     playerctl
+    pavucontrol
+    ddcutil
     slack
     keymapp
-    inputs.nixpkgs-unstable.legacyPackages.${system}.super-productivity
+    super-productivity
   ]);
 }

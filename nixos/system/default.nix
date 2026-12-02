@@ -21,11 +21,6 @@
       package = pkgs.wireshark-cli;
       dumpcap.enable = true;
     };
-    neovim = {
-      enable = true;
-      vimAlias = true;
-      defaultEditor = true;
-    };
   };
 
   hardware.keyboard.zsa.enable = true;
@@ -43,13 +38,13 @@
     avahi = {
       enable = true;
       nssmdns4 = true;
-      publish = {
-        enable = true;
-        addresses = true;
-        domain = true;
-        hinfo = true;
-        userServices = true;
-        workstation = true;
+      settings.publish = {
+        disable-publishing = false;
+        disable-user-service-publishing = false;
+        publish-addresses = true;
+        publish-domain = true;
+        publish-hinfo = true;
+        publish-workstation = true;
       };
     };
     libinput.enable = true;
@@ -121,16 +116,7 @@
     ];
   };
 
-  environment.systemPackages = with pkgs; [
-    git
-    pavucontrol
-    ddcutil
-  ];
-
-  environment.variables = {
-    EDITOR = "nvim";
-    KROKI_ENDPOINT = "https://kroki.nahsi.dev";
-  };
+  environment.systemPackages = [ pkgs.git ];
 
   fonts.fontconfig = {
     enable = true;

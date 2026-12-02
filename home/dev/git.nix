@@ -17,6 +17,7 @@
         format = "ssh";
         key = "~/.ssh/id_ed25519.pub";
         signByDefault = true;
+        allowedSigners = "git@nahsi.dev ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILd/6tTC0ZiExgsuvZnJzF32mjFVJBRwZDcUuKb3d5ia";
       };
       ignores = [
         ".codebase-memory"

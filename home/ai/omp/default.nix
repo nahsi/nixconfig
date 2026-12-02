@@ -6,11 +6,6 @@
   ...
 }:
 let
-  pkgs-unstable = import inputs.nixpkgs-unstable {
-    inherit system;
-    config.allowUnfree = true;
-  };
-
   localPkgs = inputs.self.packages.${system};
   yamlFormat = pkgs.formats.yaml { };
   incognito = yamlFormat.generate "omp-incognito.yml" { memory.backend = "off"; };
@@ -27,7 +22,7 @@ in
 
   home = {
     packages = [
-      pkgs-unstable.codebase-memory-mcp
+      pkgs.codebase-memory-mcp
       pkgs.terraform-mcp-server
       pkgs.mcp-grafana
       pkgs.fluxcd-operator-mcp
@@ -57,7 +52,7 @@ in
     file = {
       ".omp/agent/models.yml".source = yamlFormat.generate "omp-models.yml" (import ./models.nix);
       ".omp/agent/mcp.json".text = builtins.toJSON {
-        mcpServers.codebase-memory.command = lib.getExe pkgs-unstable.codebase-memory-mcp;
+        mcpServers.codebase-memory.command = lib.getExe pkgs.codebase-memory-mcp;
       };
       ".omp/agent/APPEND_SYSTEM.md".text = ''
         Delegation transfers execution ownership of that work slice to the subagent.

@@ -1,6 +1,4 @@
 {
-  inputs,
-  system,
   pkgs,
   lib,
   ...
@@ -30,7 +28,6 @@ in
     enable = true;
     settings = {
       splash = false;
-      preload = [ "/home/nahsi/Wallpapers/wallhaven-w5m6yr.jpg" ];
       wallpaper = [
         {
           monitor = "";
@@ -42,7 +39,6 @@ in
 
   services.hypridle = {
     enable = true;
-    package = inputs.nixpkgs-unstable.legacyPackages.${system}.hypridle;
     settings = {
       general = {
         lock_cmd = "pidof hyprlock || hyprlock";

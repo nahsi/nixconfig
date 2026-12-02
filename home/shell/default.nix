@@ -107,14 +107,19 @@
       enable = true;
       enableZshIntegration = true;
       defaultCommand = "fd --type f --hidden --exclude .git";
-      fileWidgetCommand = "fd --type f --hidden --exclude .git";
-      changeDirWidgetCommand = "fd --type d --hidden --exclude .git";
+      fileWidget = {
+        command = "fd --type f --hidden --exclude .git";
+        options = [ "--height=40%" ];
+      };
+      changeDirWidget = {
+        command = "fd --type d --hidden --exclude .git";
+        options = [ "--height=40%" ];
+      };
+      historyWidget.command = "";
       defaultOptions = [
         "--reverse"
         "--border"
       ];
-      fileWidgetOptions = [ "--height=40%" ];
-      changeDirWidgetOptions = [ "--height=40%" ];
     };
 
     carapace = {
@@ -146,7 +151,7 @@
 
     nh = {
       enable = true;
-      flake = "/home/nahsi/nixfiles";
+      flake = "${config.home.homeDirectory}/nixfiles";
     };
 
     zoxide = {

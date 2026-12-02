@@ -1,7 +1,6 @@
-{ pkgs, ... }:
-{
+_: {
   nix = {
-    package = pkgs.nixVersions.nix_2_35;
+    buildLogRetention = "30d";
     settings = {
       experimental-features = [
         "nix-command"
@@ -21,6 +20,4 @@
     };
   };
   nixpkgs.config.allowUnfree = true;
-  # Reducing disk usage
-  boot.loader.systemd-boot.configurationLimit = 10;
 }

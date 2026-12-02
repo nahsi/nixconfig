@@ -2,12 +2,14 @@
   description = "nahsi NixOS config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixos-hardware.url = "github:nixOS/nixos-hardware/master";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixos-hardware = {
+      url = "github:nixOS/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -22,7 +24,7 @@
     };
 
     catppuccin = {
-      url = "github:catppuccin/nix/release-26.05";
+      url = "github:catppuccin/nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -95,8 +97,9 @@
         mcp-victorialogs = pkgs.callPackage ./pkgs/mcp-victorialogs { };
         mcp-victoriametrics = pkgs.callPackage ./pkgs/mcp-victoriametrics { };
         wayfinder-maps = pkgs.callPackage ./pkgs/wayfinder-maps { };
-        sendspin = inputs.nixpkgs-unstable.legacyPackages.${system}.python3Packages.sendspin;
+        sendspin = pkgs.python3Packages.sendspin;
         tern = pkgs.callPackage ./pkgs/tern { };
+        mcp-config = mcpConfig;
       };
 
       formatter.${system} = treefmtEval.config.build.wrapper;
@@ -111,6 +114,14 @@
             deadnix.enable = true;
           };
         };
+        led-matrix =
+          pkgs.runCommand "led-matrix-tests"
+            { nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.numpy ])) ]; }
+            ''
+              cd ${./home/desktop/led-matrix}
+              PYTHONDONTWRITEBYTECODE=1 python -m unittest test_omp_context
+              touch $out
+            '';
       };
 
       devShells.${system}.default = pkgs.mkShell {
@@ -118,10 +129,6 @@
           treefmtEval.config.build.wrapper
         ]
         ++ self.checks.${system}.lint.enabledPackages;
-
-        shellHook = ''
-          nix-store --add-root .mcp.json --indirect --realise ${mcpConfig}
-        '';
       };
 
       nixosConfigurations = {

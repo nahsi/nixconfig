@@ -1,7 +1,3 @@
-{ pkgs, ... }:
-
 {
-  home.packages = with pkgs; [
-    uv
-  ];
+  programs.uv.enable = true;
 }

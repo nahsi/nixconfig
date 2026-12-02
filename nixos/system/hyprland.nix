@@ -9,9 +9,6 @@
 
   services.dbus.enable = true;
 
-  boot.kernelParams = [ "console=tty1" ];
-  boot.consoleLogLevel = 0;
-
   security.pam.services.hyprlock = { };
 
   services.greetd = {

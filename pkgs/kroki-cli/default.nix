@@ -42,6 +42,11 @@ buildGoModule rec {
     "-X main.version=v${version}"
   ];
 
+  # These compare exact zlib bytes, which changed with the compressor in newer Go.
+  checkFlags = [
+    "-skip=^(TestConvertFromReader|TestConvertFromReaderOutFile|TestEncodeFromReader)$"
+  ];
+
   postInstall = ''
     installShellCompletion --cmd kroki \
       --bash <($out/bin/kroki completion bash) \

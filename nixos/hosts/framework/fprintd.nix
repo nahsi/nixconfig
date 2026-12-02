@@ -9,26 +9,4 @@
   # Works for all PAM services (doas, polkit-1, greetd, hyprlock) with no per-service config.
   systemd.services.fprintd.serviceConfig.ExecStartPre =
     "${pkgs.gnugrep}/bin/grep -q open /proc/acpi/button/lid/LID0/state";
-
-  # Pipewire real-time priority limits (previously buried in raw PAM text)
-  security.pam.loginLimits = [
-    {
-      domain = "@pipewire";
-      type = "-";
-      item = "rtprio";
-      value = "95";
-    }
-    {
-      domain = "@pipewire";
-      type = "-";
-      item = "nice";
-      value = "-19";
-    }
-    {
-      domain = "@pipewire";
-      type = "-";
-      item = "memlock";
-      value = "4194304";
-    }
-  ];
 }

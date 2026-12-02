@@ -1,9 +1,4 @@
-{
-  pkgs,
-  lib,
-  config,
-  ...
-}:
+{ pkgs, lib, ... }:
 {
   catppuccin.plymouth.enable = false;
 
@@ -13,17 +8,15 @@
       theme = "nixos-bgrt";
       themePackages = [ pkgs.nixos-bgrt-plymouth ];
     };
-    bootspec.enable = true;
     supportedFilesystems = [ "ntfs" ];
     tmp.cleanOnBoot = true;
     loader = {
-      systemd-boot =
-        if !config.boot.lanzaboote.enable then
-          {
-            enable = true;
-          }
-        else
-          { enable = lib.mkForce false; };
+      # Lanzaboote installs the signed entries; it still reads consoleMode and configurationLimit.
+      systemd-boot = {
+        enable = lib.mkForce false;
+        consoleMode = "auto";
+        configurationLimit = 10;
+      };
       efi = {
         canTouchEfiVariables = true;
         efiSysMountPoint = "/boot";
@@ -34,8 +27,8 @@
       enable = true;
       pkiBundle = "/etc/secureboot";
     };
+    kernelParams = [ "console=tty1" ];
     consoleLogLevel = 0;
-    initrd.verbose = false;
   };
   environment.systemPackages = [ pkgs.sbctl ];
 }

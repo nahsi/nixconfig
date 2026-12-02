@@ -16,7 +16,7 @@ in
     enable = true;
     package = null;
     portalPackage = null;
-    systemd.enableXdgAutostart = true;
+    systemd.enable = false;
   };
 
   xdg.autostart = {

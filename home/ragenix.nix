@@ -1,7 +1,4 @@
-{ inputs, pkgs, ... }:
-let
-  ragenix = inputs.ragenix.packages.${pkgs.stdenv.hostPlatform.system}.default;
-in
+{ pkgs, ... }:
 {
-  home.packages = [ ragenix ];
+  home.packages = [ pkgs.ragenix ];
 }
