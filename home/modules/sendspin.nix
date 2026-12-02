@@ -34,16 +34,6 @@ in
       '';
     };
 
-    systemdTarget = lib.mkOption {
-      type = lib.types.str;
-      default = "graphical-session.target";
-      description = ''
-        User systemd target that starts and stops the daemon. For headless
-        use, `default.target` requires a working user audio and D-Bus session;
-        starting at boot also requires user lingering outside Home Manager.
-      '';
-    };
-
     bindToDevice = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
@@ -63,8 +53,8 @@ in
       Unit = {
         Description = "Sendspin audio player";
         Documentation = [ "https://github.com/Sendspin/sendspin-python-cli" ];
-        After = [ cfg.systemdTarget ] ++ lib.optional (cfg.bindToDevice != null) cfg.bindToDevice;
-        PartOf = [ cfg.systemdTarget ];
+        After = [ "graphical-session.target" ] ++ lib.optional (cfg.bindToDevice != null) cfg.bindToDevice;
+        PartOf = [ "graphical-session.target" ];
         BindsTo = lib.optional (cfg.bindToDevice != null) cfg.bindToDevice;
       };
       Service = {
@@ -79,7 +69,7 @@ in
         RestartSec = 5;
       };
       Install.WantedBy = [
-        cfg.systemdTarget
+        "graphical-session.target"
       ]
       ++ lib.optional (cfg.bindToDevice != null) cfg.bindToDevice;
     };

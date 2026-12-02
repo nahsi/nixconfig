@@ -1,35 +1,36 @@
+{ config, lib, ... }:
 let
-  nfsMount = _path: remotePath: {
-    device = "nfs.lan:${remotePath}";
-    fsType = "nfs4";
-    options = [
-      "rw"
-      "async"
-      "noatime"
-      "_netdev"
-      "nofail"
-      "soft"
-      "timeo=30"
-      "retrans=3"
-      "x-systemd.automount"
-      "x-systemd.idle-timeout=600"
-      "x-systemd.mount-timeout=10s"
-    ];
+  home = config.users.users.nahsi.home;
+  mounts = {
+    "media/video" = "media/video";
+    "media/audiobooks" = "media/audiobooks";
+    "media/library" = "media/library";
+    "media/podcasts" = "media/podcasts";
+    "media/music" = "media/music";
+    "film" = "media/film";
+    "downloads" = "downloads";
+    "games/PS2" = "games/PS2";
   };
 in
 {
-  fileSystems = {
-    "/home/nahsi/nfs/media/video" = nfsMount "/home/nahsi/nfs/media/video" "/mnt/storage/media/video";
-    "/home/nahsi/nfs/media/audiobooks" =
-      nfsMount "/home/nahsi/nfs/media/audiobooks" "/mnt/storage/media/audiobooks";
-    "/home/nahsi/nfs/media/library" =
-      nfsMount "/home/nahsi/nfs/media/library" "/mnt/storage/media/library";
-    "/home/nahsi/nfs/media/podcasts" =
-      nfsMount "/home/nahsi/nfs/media/podcasts" "/mnt/storage/media/podcasts";
-    "/home/nahsi/nfs/media/music" = nfsMount "/home/nahsi/nfs/media/music" "/mnt/storage/media/music";
-
-    "/home/nahsi/nfs/film" = nfsMount "/home/nahsi/nfs/film" "/mnt/storage/media/film";
-    "/home/nahsi/nfs/downloads" = nfsMount "/home/nahsi/nfs/downloads" "/mnt/storage/downloads";
-    "/home/nahsi/nfs/games/PS2" = nfsMount "/home/nahsi/nfs/games/PS2" "/mnt/storage/games/PS2";
-  };
+  fileSystems = lib.mapAttrs' (
+    local: remote:
+    lib.nameValuePair "${home}/nfs/${local}" {
+      device = "nfs.lan:/mnt/storage/${remote}";
+      fsType = "nfs4";
+      options = [
+        "rw"
+        "async"
+        "noatime"
+        "_netdev"
+        "nofail"
+        "soft"
+        "timeo=30"
+        "retrans=3"
+        "x-systemd.automount"
+        "x-systemd.idle-timeout=600"
+        "x-systemd.mount-timeout=10s"
+      ];
+    }
+  ) mounts;
 }

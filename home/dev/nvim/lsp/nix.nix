@@ -1,4 +1,8 @@
-_: {
+{ config, ... }:
+let
+  flake = ''(builtins.getFlake "${config.programs.nh.flake}")'';
+in
+{
   programs.nvf.settings.vim = {
     languages.nix = {
       enable = true;
@@ -10,10 +14,10 @@ _: {
     # in flake.nix because HM-as-NixOS-module's getSubOptions doesn't expose
     # user-imported modules (nvf, catppuccin, ...).
     lsp.servers.nixd.settings.nixd = {
-      nixpkgs.expr = ''import (builtins.getFlake "/home/nahsi/nixfiles").inputs.nixpkgs.outPath { }'';
+      nixpkgs.expr = "import ${flake}.inputs.nixpkgs.outPath { }";
       options = {
-        nixos.expr = ''(builtins.getFlake "/home/nahsi/nixfiles").nixosConfigurations.framework.options'';
-        home-manager.expr = ''(builtins.getFlake "/home/nahsi/nixfiles").homeConfigurations.nahsi.options'';
+        nixos.expr = "${flake}.nixosConfigurations.framework.options";
+        home-manager.expr = "${flake}.homeConfigurations.nahsi.options";
       };
     };
   };

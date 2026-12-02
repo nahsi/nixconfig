@@ -49,16 +49,6 @@ in
       };
       description = "CSS themes written to `$XDG_CONFIG_HOME/tern/themes/<name>.css`.";
     };
-
-    plugins = lib.mkOption {
-      type = lib.types.attrsOf lib.types.path;
-      default = { };
-      description = ''
-        Plugin packages linked to `$XDG_CONFIG_HOME/tern/plugins/<id>`, each a
-        directory holding `plugin.toml`. The attribute name must match the
-        manifest's `id`.
-      '';
-    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -68,16 +58,12 @@ in
 
     home.packages = [ cfg.package ];
 
-    xdg.configFile =
-      lib.mapAttrs' (
-        name: theme:
-        lib.nameValuePair "tern/themes/${name}.css" (
-          if builtins.isPath theme || lib.isStorePath theme then { source = theme; } else { text = theme; }
-        )
-      ) cfg.themes
-      // lib.mapAttrs' (
-        id: source: lib.nameValuePair "tern/plugins/${id}" { inherit source; }
-      ) cfg.plugins;
+    xdg.configFile = lib.mapAttrs' (
+      name: theme:
+      lib.nameValuePair "tern/themes/${name}.css" (
+        if builtins.isPath theme || lib.isStorePath theme then { source = theme; } else { text = theme; }
+      )
+    ) cfg.themes;
 
     home.activation.ternSettings = lib.mkIf (cfg.settings != { }) (
       lib.hm.dag.entryAfter [ "linkGeneration" ] ''
