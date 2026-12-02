@@ -35,7 +35,7 @@ _: {
       workspace = "4 silent";
     }
     {
-      match.class = "^element$";
+      match.class = "^element-desktop$";
       workspace = "5 silent";
     }
     {
