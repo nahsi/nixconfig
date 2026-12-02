@@ -16,4 +16,5 @@ in
   "singbox.age".publicKeys = users ++ systems;
   "mail-personal-password.age".publicKeys = users ++ systems;
   "mail-trash-password.age".publicKeys = users ++ systems;
+  "mqtt-framework.age".publicKeys = users ++ systems;
 }

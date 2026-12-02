@@ -25,6 +25,12 @@
       inherit (config.users.users.nahsi) group;
       mode = "400";
     };
+    mqtt-framework = {
+      file = secrets/mqtt-framework.age;
+      owner = config.users.users.nahsi.name;
+      inherit (config.users.users.nahsi) group;
+      mode = "400";
+    };
   };
 
   environment.variables = {

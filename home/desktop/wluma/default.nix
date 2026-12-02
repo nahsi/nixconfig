@@ -1,0 +1,73 @@
+{
+  config,
+  osConfig,
+  pkgs,
+  inputs,
+  system,
+  ...
+}:
+let
+  target = config.services.wluma.systemd.target;
+  dock = "office_dock.device";
+
+  als-mqtt = pkgs.writers.writePython3Bin "wluma-als-mqtt" {
+    libraries = [ pkgs.python3Packages.aiomqtt ];
+  } ./als-mqtt.py;
+in
+{
+  services.wluma = {
+    enable = true;
+    package = inputs.self.packages.${system}.wluma;
+    # Idle dim one minute before hypridle locks (hyprland/services.nix).
+    settings.idle.timeout = 540;
+    # Gamma off: wluma sets brightness only, no colour temperature or software dimming.
+    settings.output = {
+      backlight = [
+        {
+          name = "eDP-1";
+          gamma = false;
+        }
+      ];
+      ddcutil = [
+        {
+          name = "DP-3";
+          gamma = false;
+        }
+      ];
+    };
+  };
+
+  # wluma runs DDC calls and the external light sensor read on one executor thread by
+  # default; a slow DDC call then times out the sensor and wluma briefly falls back.
+  systemd.user.services.wluma.Service.Environment = "SMOL_THREADS=2";
+
+  # The office sensor only describes the office desk, so the bridge lives with the dock;
+  # elsewhere wluma falls back to the laptop's own sensor.
+  systemd.user.services.wluma-als-mqtt = {
+    Unit = {
+      Description = "Office light sensor for wluma";
+      After = [
+        target
+        dock
+      ];
+      PartOf = [ target ];
+      BindsTo = [ dock ];
+    };
+    Install.WantedBy = [
+      target
+      dock
+    ];
+    Service = {
+      ExecStart = builtins.concatStringsSep " " [
+        "${als-mqtt}/bin/wluma-als-mqtt"
+        "--host mqtt.nahsi.dev"
+        "--username framework"
+        "--password-file ${osConfig.age.secrets.mqtt-framework.path}"
+        "--topic zigbee2mqtt/office_presence_sensor"
+      ];
+      Environment = "PYTHONUNBUFFERED=1";
+      Restart = "on-failure";
+      RestartSec = 10;
+    };
+  };
+}

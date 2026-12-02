@@ -80,6 +80,8 @@
       };
     };
 
+    # wluma talks DDC through this D-Bus service instead of opening /dev/i2c itself.
+    dbus.packages = [ pkgs.ddcutil-service ];
   };
 
   hardware = {

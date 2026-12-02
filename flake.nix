@@ -99,6 +99,7 @@
         wayfinder-maps = pkgs.callPackage ./pkgs/wayfinder-maps { };
         sendspin = pkgs.python3Packages.sendspin;
         tern = pkgs.callPackage ./pkgs/tern { };
+        wluma = pkgs.callPackage ./pkgs/wluma { };
         mcp-config = mcpConfig;
       };
 
