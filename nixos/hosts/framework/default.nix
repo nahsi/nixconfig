@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -20,16 +20,9 @@
     earlySetup = true;
   };
 
-  environment.systemPackages = [
-    (pkgs.writeShellApplication {
-      name = "undock-suspend";
-      text = ''
-        grep -q closed /proc/acpi/button/lid/LID0/state || exit 0
-        [[ "$(cat /sys/class/power_supply/ACAD/online)" == 1 ]] && exit 0
-        systemctl suspend-then-hibernate
-      '';
-    })
-  ];
+  # Panel Replay freezes the internal panel on its last frame after it is re-enabled
+  # (lid opened while docked). nixos-hardware sets this only for the AI 300 models.
+  hardware.amdgpu.dcDebugMask.disableReplay = true;
 
   services = {
     # Tag the serial devices before systemd's 73-seat-late.rules applies seat ACLs.
@@ -42,6 +35,16 @@
         SUBSYSTEM=="net", ATTR{address}=="00:e0:4c:f3:b3:f5", TAG+="systemd", ENV{SYSTEMD_ALIAS}+="/office_dock"
       '')
     ];
+  };
+
+  # At the office desk the lid stays shut on purpose; unplugging releases this and
+  # logind applies the normal lid action to the still-closed lid.
+  systemd.services.office-dock-lid = {
+    description = "Hold the lid switch while at the office dock";
+    wantedBy = [ "office_dock.device" ];
+    bindsTo = [ "office_dock.device" ];
+    after = [ "office_dock.device" ];
+    serviceConfig.ExecStart = "${lib.getExe' pkgs.systemd "systemd-inhibit"} --what=handle-lid-switch --who=office-dock --why=Docked --mode=block ${lib.getExe' pkgs.coreutils "sleep"} infinity";
   };
 
   system.stateVersion = "26.05";

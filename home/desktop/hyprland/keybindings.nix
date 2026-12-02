@@ -44,7 +44,7 @@ in
     (bind (modKey "R") (exec "fuzzel"))
     (bind (modKey "P") (mkLuaInline "hl.dsp.window.pseudo()"))
     (bind (modKey "T") (mkLuaInline ''hl.dsp.layout("togglesplit")''))
-    (bind "CTRL + ALT + L" (exec "hyprlock"))
+    (bind "CTRL + ALT + L" (exec "loginctl lock-session"))
 
     # Focus movement (hjkl)
     (bind (modKey "H") (mkLuaInline ''hl.dsp.focus({ direction = "left" })''))
@@ -57,6 +57,17 @@ in
     (bind (modKey "SHIFT + J") (mkLuaInline ''hl.dsp.window.swap({ direction = "down" })''))
     (bind (modKey "SHIFT + K") (mkLuaInline ''hl.dsp.window.swap({ direction = "up" })''))
     (bind (modKey "SHIFT + L") (mkLuaInline ''hl.dsp.window.swap({ direction = "right" })''))
+
+    # Across monitors (Super+J/K focus already crosses): Ctrl sends the workspace,
+    # Ctrl+Shift sends the window
+    (bind (modKey "CTRL + H") (mkLuaInline ''hl.dsp.workspace.move({ monitor = "l" })''))
+    (bind (modKey "CTRL + J") (mkLuaInline ''hl.dsp.workspace.move({ monitor = "d" })''))
+    (bind (modKey "CTRL + K") (mkLuaInline ''hl.dsp.workspace.move({ monitor = "u" })''))
+    (bind (modKey "CTRL + L") (mkLuaInline ''hl.dsp.workspace.move({ monitor = "r" })''))
+    (bind (modKey "CTRL + SHIFT + H") (mkLuaInline ''hl.dsp.window.move({ monitor = "l" })''))
+    (bind (modKey "CTRL + SHIFT + J") (mkLuaInline ''hl.dsp.window.move({ monitor = "d" })''))
+    (bind (modKey "CTRL + SHIFT + K") (mkLuaInline ''hl.dsp.window.move({ monitor = "u" })''))
+    (bind (modKey "CTRL + SHIFT + L") (mkLuaInline ''hl.dsp.window.move({ monitor = "r" })''))
 
     # Cycle windows
     (bind (secondModKey "J") (mkLuaInline "hl.dsp.window.cycle_next()"))
@@ -133,12 +144,5 @@ in
     (bindOpts "XF86AudioPause" (exec "playerctl -p ferrosonic play-pause") { locked = true; })
     (bindOpts "XF86AudioPlay" (exec "playerctl -p ferrosonic play-pause") { locked = true; })
     (bindOpts "XF86AudioPrev" (exec "playerctl -p ferrosonic previous") { locked = true; })
-
-    # Lid switch: disable eDP-1 on close; reload on open (runtime re-enable is broken, #1274)
-    (bindOpts "switch:on:Lid Switch"
-      (mkLuaInline ''function() hl.monitor({ output = "eDP-1", disabled = true }) end'')
-      { locked = true; }
-    )
-    (bindOpts "switch:off:Lid Switch" (exec "hyprctl reload") { locked = true; })
   ];
 }

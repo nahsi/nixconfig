@@ -9,7 +9,7 @@ in
     ./keybindings.nix
     ./rules.nix
     ./hyprlock.nix
-    ./hyprsunset.nix
+    ./hyprmoncfg.nix
   ];
 
   wayland.windowManager.hyprland = {

@@ -1,4 +1,12 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  powerprofilesctl = lib.getExe' config.services.power-profiles-daemon.package "powerprofilesctl";
+in
 {
   imports = [
     ./doas.nix
@@ -55,12 +63,18 @@
       percentageAction = 5;
     };
 
-    # The docked monitor drops off in standby, so on AC hypridle owns sleep.
+    # One lid action everywhere; only the office dock holds the lid (office-dock-lid), not any charger.
     logind.settings.Login = {
       HandleLidSwitch = "suspend-then-hibernate";
-      HandleLidSwitchDocked = "ignore";
-      HandleLidSwitchExternalPower = "ignore";
+      HandleLidSwitchDocked = "suspend-then-hibernate";
+      HandleLidSwitchExternalPower = "suspend-then-hibernate";
     };
+
+    # power-profiles-daemon keeps one profile until told otherwise; follow the charger.
+    udev.extraRules = ''
+      SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", RUN+="${powerprofilesctl} set power-saver"
+      SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", RUN+="${powerprofilesctl} set balanced"
+    '';
 
     pipewire = {
       enable = true;

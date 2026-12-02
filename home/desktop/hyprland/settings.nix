@@ -78,30 +78,13 @@
       }
     ];
 
+    # Baseline for the laptop panel; hyprmoncfg profiles take over on top of it.
     monitor = [
       {
         output = "eDP-1";
         mode = "preferred";
         position = "0x0";
         scale = 1.6;
-      }
-      {
-        output = "DP-2";
-        mode = "preferred";
-        position = "auto";
-        scale = 2;
-      }
-      {
-        output = "DP-3";
-        mode = "preferred";
-        position = "auto-up";
-        scale = 2;
-      }
-      {
-        output = "DP-4";
-        mode = "preferred";
-        position = "auto-up";
-        scale = 2;
       }
     ];
 
@@ -161,21 +144,6 @@
         enabled = true;
         speed = 6;
         bezier = "default";
-      }
-    ];
-
-    # Suspend on undock with the lid closed.
-    on = [
-      {
-        _args = [
-          "monitor.removed"
-          (lib.generators.mkLuaInline ''
-            function(data)
-              local name = tostring(data):match("HL%.Monitor%(%d+:([^)]+)%)")
-              if name ~= "eDP-1" then hl.exec_cmd("undock-suspend") end
-            end
-          '')
-        ];
       }
     ];
   };
