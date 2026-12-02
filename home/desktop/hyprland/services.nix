@@ -43,22 +43,29 @@ in
       general = {
         lock_cmd = "pidof hyprlock || hyprlock";
         before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "${dpms "enable"} && hyprctl reload";
+        after_sleep_cmd = dpms "enable";
         ignore_systemd_inhibit = true;
       };
+      # wluma dims at 9 min as the warning; lock and screen off follow.
       listener = [
         {
-          timeout = 300;
+          timeout = 600;
           on-timeout = "loginctl lock-session";
         }
         {
-          timeout = 330;
+          timeout = 630;
           on-timeout = dpms "disable";
           on-resume = dpms "enable";
         }
         {
+          timeout = 900;
+          on-timeout = "systemctl suspend-then-hibernate";
+          condition_cmd = "${lib.getExe can-suspend} && ! grep -q 1 /sys/class/power_supply/ACAD/online";
+          condition_retry = 60;
+        }
+        {
           timeout = 1800;
-          on-timeout = "systemctl suspend";
+          on-timeout = "systemctl suspend-then-hibernate";
           condition_cmd = lib.getExe can-suspend;
           condition_retry = 60;
         }

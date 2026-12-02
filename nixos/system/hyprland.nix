@@ -9,7 +9,9 @@
 
   services.dbus.enable = true;
 
-  security.pam.services.hyprlock = { };
+  # hyprlock reads the fingerprint itself, in parallel with the password; pam_fprintd
+  # here would make every Enter wait for the reader before checking the password.
+  security.pam.services.hyprlock.fprintAuth = false;
 
   services.greetd = {
     enable = true;

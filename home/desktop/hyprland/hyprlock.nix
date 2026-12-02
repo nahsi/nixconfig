@@ -1,62 +1,88 @@
 {
+  # Keep catppuccin's palette ($base, $accent, ...) but not its whole layout on top of ours.
+  catppuccin.hyprlock.useDefaultConfig = false;
+
   programs.hyprlock = {
     enable = true;
     settings = {
       general = {
         hide_cursor = true;
+        # Draw the input field at once instead of after the screenshot, so the first
+        # keys typed are not lost, and don't count a wake-up Enter as a failed attempt.
+        immediate_render = true;
+        ignore_empty_input = true;
       };
+
+      # Runs in parallel with the password; see the hyprlock PAM service in nixos/system/hyprland.nix.
+      auth."fingerprint:enabled" = true;
 
       background = {
         path = "screenshot";
-        blur_size = 4;
+        color = "$base";
         blur_passes = 3;
-        noise = 1.17e-2;
-        contrast = 1.3;
-        brightness = 0.8;
-        vibrancy = 0.21;
-        vibrancy_darkness = 0.0;
+        blur_size = 8;
+        brightness = 0.6;
       };
 
-      # Time
       label = [
         {
           text = "$TIME";
-          font_size = 64;
-          position = "0, 75";
+          color = "$text";
+          font_size = 96;
+          font_family = "Fira Code";
+          position = "0, 160";
           halign = "center";
           valign = "center";
         }
-
         {
-          text = "$USER";
-          font_size = 20;
-          position = "0, 0";
+          text = ''cmd[update:60000] date +"%A, %d %B"'';
+          color = "$subtext0";
+          font_size = 22;
+          font_family = "Fira Code";
+          position = "0, 70";
           halign = "center";
           valign = "center";
         }
-
         {
-          text = "Type to unlock!";
-          font_size = 16;
-          position = "0, 30";
+          text = "$FPRINTPROMPT";
+          color = "$subtext0";
+          font_size = 14;
+          font_family = "Fira Code";
+          position = "0, -60";
+          halign = "center";
+          valign = "center";
+        }
+        # The password is typed in whichever layout is active (us/ru).
+        {
+          text = "$LAYOUT";
+          color = "$overlay1";
+          font_size = 14;
+          font_family = "Fira Code";
+          position = "0, 40";
           halign = "center";
           valign = "bottom";
         }
       ];
 
-      # Password prompt
       input-field = {
-        size = "250, 50";
-        outline_thickness = 2;
-        dots_size = 0.2;
-        dots_spacing = 0.64;
+        size = "320, 56";
+        outline_thickness = 3;
+        dots_size = 0.25;
+        dots_spacing = 0.3;
         dots_center = true;
-        fade_on_empty = true;
-        placeholder_text = "<i>Password...</i>";
-        hide_input = false;
-        position = "0, 80";
+        outer_color = "$accent";
+        inner_color = "$surface0";
+        font_color = "$text";
+        check_color = "$accent";
+        fail_color = "$red";
+        capslock_color = "$yellow";
+        fade_on_empty = false;
+        placeholder_text = ''<span foreground="##$overlay1Alpha"><i>Password</i></span>'';
+        fail_text = "<i>$FAIL ($ATTEMPTS)</i>";
+        rounding = -1;
+        position = "0, 0";
         halign = "center";
-        valign = "bottom";
+        valign = "center";
       };
     };
   };
