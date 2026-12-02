@@ -6,6 +6,7 @@
 }:
 
 let
+  buildVictoriaMcp = import ../mcp-victoria-common.nix { inherit buildGo127Module buildNpmPackage; };
   version = "1.22.0";
 
   src = fetchFromGitHub {
@@ -14,37 +15,12 @@ let
     tag = "v${version}";
     hash = "sha256-WgeyoM9ZSgEiU+78ObCFEzDyg2jVnbqqa4SuaICK2Iw=";
   };
-
-  web = buildNpmPackage {
-    pname = "mcp-victoriametrics-web";
-    inherit version src;
-    sourceRoot = "${src.name}/web";
-    npmDepsHash = "sha256-DToHwJw3sLgnPOcQM/nQAkz65/X6FWRRdS+hEYuTpic=";
-    installPhase = ''
-      runHook preInstall
-      mkdir -p $out
-      cp -r dist/* $out/
-      runHook postInstall
-    '';
-  };
 in
-buildGo127Module {
+buildVictoriaMcp {
   pname = "mcp-victoriametrics";
   inherit version src;
 
-  vendorHash = null;
-
-  preBuild = ''
-    cp -r ${web} web/dist/
-    make docs-index
-  '';
-
-  ldflags = [
-    "-X main.version=v${version}"
-    "-X main.date=1970-01-01T00:00:00Z"
-  ];
-
-  subPackages = [ "cmd/mcp-victoriametrics" ];
+  npmDepsHash = "sha256-DToHwJw3sLgnPOcQM/nQAkz65/X6FWRRdS+hEYuTpic=";
 
   meta = {
     description = "Model Context Protocol (MCP) server for VictoriaMetrics";
