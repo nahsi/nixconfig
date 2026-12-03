@@ -122,19 +122,19 @@ in
     })
 
     # Brightness keys (locked + repeating)
-    (bindOpts "XF86MonBrightnessUp" (exec "brightnessctl s 10%+") {
+    (bindOpts "XF86MonBrightnessUp" (exec "wluma set brightness eDP-1 +10%") {
       locked = true;
       repeating = true;
     })
-    (bindOpts "XF86MonBrightnessDown" (exec "brightnessctl s 10%-") {
+    (bindOpts "XF86MonBrightnessDown" (exec "wluma set brightness eDP-1 -10%") {
       locked = true;
       repeating = true;
     })
-    (bindOpts "SHIFT + XF86MonBrightnessUp" (exec "ddcutil --display 1 setvcp 10 + 5") {
+    (bindOpts "SHIFT + XF86MonBrightnessUp" (exec "wluma set brightness DP-3 +5%") {
       locked = true;
       repeating = true;
     })
-    (bindOpts "SHIFT + XF86MonBrightnessDown" (exec "ddcutil --display 1 setvcp 10 - 5") {
+    (bindOpts "SHIFT + XF86MonBrightnessDown" (exec "wluma set brightness DP-3 -5%") {
       locked = true;
       repeating = true;
     })
