@@ -63,7 +63,13 @@ in
     playerctl
     pavucontrol
     ddcutil
-    slack
+    # Capturing the camera directly resets its controls to defaults, so go through PipeWire.
+    (slack.overrideAttrs {
+      postInstall = ''
+        substituteInPlace $out/bin/slack \
+          --replace-fail WebRTCPipeWireCapturer WebRTCPipeWireCapturer,WebRtcPipeWireCamera
+      '';
+    })
     keymapp
     super-productivity
   ]);
