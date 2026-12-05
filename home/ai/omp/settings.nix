@@ -54,6 +54,7 @@
   completion.notify = "off";
   stt.enabled = true;
   speechgen.enabled = true;
+  speech.cloud = true;
   ask.notify = "off";
 
   tools = {
