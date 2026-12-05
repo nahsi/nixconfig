@@ -106,6 +106,66 @@
         };
       }
       {
+        id = "Qwen/Qwen4-35B-A3B";
+        name = "Qwen4 35B A3B";
+        reasoning = true;
+        input = [
+          "text"
+          "image"
+        ];
+        contextWindow = 131072;
+        maxTokens = 32768;
+        cost = {
+          input = 0;
+          output = 0;
+          cacheRead = 0;
+          cacheWrite = 0;
+        };
+        thinking = {
+          mode = "effort";
+          efforts = [
+            "low"
+            "high"
+            "xhigh"
+          ];
+          defaultLevel = "high";
+          requiresEffort = false;
+        };
+        compat = {
+          supportsDeveloperRole = false;
+          supportsMultipleSystemMessages = false;
+          supportsReasoningEffort = true;
+          thinkingFormat = "qwen-chat-template";
+          qwenTemplateReasoningEffort = true;
+          reasoningEffortMap = {
+            minimal = "low";
+            medium = "high";
+            max = "xhigh";
+          };
+          reasoningContentField = "reasoning_content";
+          replayReasoningContent = true;
+          maxTokensField = "max_tokens";
+          alwaysSendMaxTokens = true;
+          supportsForcedToolChoice = false;
+          supportsStrictMode = false;
+          # https://huggingface.co/Qwen/Qwen4-35B-A3B
+          extraBody = {
+            chat_template_kwargs.preserve_thinking = true;
+            temperature = 0.7;
+            top_p = 0.8;
+            top_k = 20;
+            min_p = 0.0;
+            presence_penalty = 1.5;
+            repetition_penalty = 1.0;
+          };
+          whenThinking.extraBody = {
+            temperature = 1.0;
+            top_p = 0.95;
+            presence_penalty = 0.0;
+          };
+        };
+      }
+      {
         id = "dealignai/Bonsai-2-27B";
         name = "Bonsai 2 27B";
         reasoning = true;
