@@ -19,6 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-7BXegC4nUVNM44t7Rzkuh5Efh1u2eznwjv9FqAi6nzE=";
   };
 
+  # Upstream signs every cover URL with a fresh random salt, so artUrl changes on
+  # each metadata emit and ashell refetches the cover (flicker).
+  patches = [ ./stable-cover-art-url.patch ];
+
   cargoHash = "sha256-znpZy9i5gNYMom2jnbDr7J7slkBITTIt8rpzVMxdluM=";
 
   nativeBuildInputs = [
