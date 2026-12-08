@@ -21,17 +21,21 @@ in
     # Idle dim one minute before hypridle locks (hyprland/services.nix).
     settings.idle.timeout = 540;
     # Gamma off: wluma sets brightness only, no colour temperature or software dimming.
+    # Capturer pinned: on auto, a capture that misses its 5 s startup (output waking or
+    # replugged) falls back to the ScreenCast portal, which pops Hyprland's share picker.
     settings.output = {
       backlight = [
         {
           name = "eDP-1";
           gamma = false;
+          capturer = "ext-image-copy-capture-v1";
         }
       ];
       ddcutil = [
         {
           name = "DP-3";
           gamma = false;
+          capturer = "ext-image-copy-capture-v1";
         }
       ];
     };
