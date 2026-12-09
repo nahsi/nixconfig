@@ -10,6 +10,7 @@
     };
     supportedFilesystems = [ "ntfs" ];
     tmp.cleanOnBoot = true;
+    binfmt.emulatedSystems = [ "aarch64-linux" ];
     loader = {
       # Lanzaboote installs the signed entries; it still reads consoleMode and configurationLimit.
       systemd-boot = {
