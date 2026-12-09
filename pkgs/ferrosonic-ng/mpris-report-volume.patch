@@ -1,0 +1,13 @@
+diff --git a/src/mpris/server.rs b/src/mpris/server.rs
+index e00f659..ee44b71 100644
+--- a/src/mpris/server.rs
++++ b/src/mpris/server.rs
+@@ -296,7 +296,7 @@ impl PlayerInterface for MprisPlayer {
+     }
+ 
+     async fn volume(&self) -> fdo::Result<Volume> {
+-        Ok(1.0)
++        Ok(f64::from(self.state.read().await.volume) / 100.0)
+     }
+ 
+     async fn set_volume(&self, volume: Volume) -> Result<()> {
