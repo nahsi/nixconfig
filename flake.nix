@@ -97,7 +97,6 @@
         mcp-victorialogs = pkgs.callPackage ./pkgs/mcp-victorialogs { };
         mcp-victoriametrics = pkgs.callPackage ./pkgs/mcp-victoriametrics { };
         wayfinder-maps = pkgs.callPackage ./pkgs/wayfinder-maps { };
-        sendspin = pkgs.python3Packages.sendspin;
         tern = pkgs.callPackage ./pkgs/tern { };
         wluma = pkgs.callPackage ./pkgs/wluma { };
         mcp-config = mcpConfig;

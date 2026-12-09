@@ -5,7 +5,6 @@
     ./mpv.nix
     ./aerc.nix
     ./kdeconnect.nix
-    ./sendspin.nix
     ./tern.nix
   ];
 
