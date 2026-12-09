@@ -80,6 +80,41 @@ in
       enable = true;
       alsa.enable = true;
       pulse.enable = true;
+
+      # The M2's Mic1/Mic2 profiles expose one input at a time; Mic3 carries both as FL/FR.
+      wireplumber.extraConfig."50-motu-m2"."device.profile.priority.rules" = [
+        {
+          matches = [ { "device.name" = "alsa_card.usb-MOTU_M2_M2MA0F21X9-00"; } ];
+          actions.update-props.priorities = [ "HiFi (Line, Mic3)" ];
+        }
+      ];
+
+      extraConfig.pipewire."50-motu-m2"."context.modules" =
+        let
+          input = name: position: priority: {
+            name = "libpipewire-module-loopback";
+            args = {
+              "node.description" = "M2 ${name}";
+              "capture.props" = {
+                "node.name" = "capture.m2_${lib.toLower name}";
+                "audio.position" = [ position ];
+                "stream.dont-remix" = true;
+                "target.object" = "alsa_input.usb-MOTU_M2_M2MA0F21X9-00.HiFi__Mic3__source";
+                "node.passive" = true;
+              };
+              "playback.props" = {
+                "node.name" = "m2_${lib.toLower name}";
+                "media.class" = "Audio/Source";
+                "audio.position" = [ "MONO" ];
+                "priority.session" = priority;
+              };
+            };
+          };
+        in
+        [
+          (input "Mic" "FL" 2100)
+          (input "Guitar" "FR" 100)
+        ];
     };
 
     openssh = {
