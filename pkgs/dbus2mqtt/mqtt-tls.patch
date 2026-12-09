@@ -1,0 +1,33 @@
+diff --git a/src/dbus2mqtt/config/__init__.py b/src/dbus2mqtt/config/__init__.py
+index e3d4c38..3742e3a 100644
+--- a/src/dbus2mqtt/config/__init__.py
++++ b/src/dbus2mqtt/config/__init__.py
+@@ -367,6 +367,7 @@ class MqttConfig:
+         username: Username for broker authentication.
+         password: Password for broker authentication.
+         port: MQTT broker TCP port.
++        tls: Connect over TLS, verifying the broker against the system CA store.
+         subscription_topics: List of MQTT topics to subscribe to. Wildcard characters '#' and '+' are supported.
+     """
+ 
+@@ -374,6 +375,7 @@ class MqttConfig:
+     username: str
+     password: SecretStr
+     port: int = 1883
++    tls: bool = False
+     subscription_topics: list[str] = field(default_factory=lambda: ["dbus2mqtt/#"])
+ 
+ 
+diff --git a/src/dbus2mqtt/mqtt/mqtt_client.py b/src/dbus2mqtt/mqtt/mqtt_client.py
+index 97d059e..0096967 100644
+--- a/src/dbus2mqtt/mqtt/mqtt_client.py
++++ b/src/dbus2mqtt/mqtt/mqtt_client.py
+@@ -49,6 +49,8 @@ class MqttClient:
+         self.client.username_pw_set(
+             username=self.config.username, password=self.config.password.get_secret_value()
+         )
++        if self.config.tls:
++            self.client.tls_set()
+ 
+         self.client.on_connect = self._on_connect
+         self.client.on_message = self._on_message_safe

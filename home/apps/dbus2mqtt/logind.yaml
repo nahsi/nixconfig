@@ -1,0 +1,25 @@
+mqtt:
+  subscription_topics:
+    - dbus2mqtt/framework/logind/command
+dbus:
+  bus_type: SYSTEM
+  subscriptions:
+    - bus_name: org.freedesktop.login1
+      path: /org/freedesktop/login1
+      interfaces:
+        # A subscription only starts its flows once it listens for a signal.
+        - interface: org.freedesktop.DBus.Properties
+          signals:
+            - signal: PropertiesChanged
+      flows:
+        # logind sends no change signal for BlockInhibited, so it is polled.
+        - name: publish inhibitors
+          triggers:
+            - type: schedule
+              interval: {seconds: 5}
+          actions:
+            - type: mqtt_publish
+              topic: dbus2mqtt/framework/logind/state
+              payload_type: json
+              payload_template:
+                BlockInhibited: "{{ dbus_property_get('org.freedesktop.login1', '/org/freedesktop/login1', 'org.freedesktop.login1.Manager', 'BlockInhibited') }}"

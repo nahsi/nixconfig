@@ -1,0 +1,51 @@
+mqtt:
+  subscription_topics:
+    - dbus2mqtt/framework/mpris/command
+dbus:
+  bus_type: SESSION
+  subscriptions:
+    - bus_name: org.mpris.MediaPlayer2.*
+      path: /org/mpris/MediaPlayer2
+      interfaces:
+        # A subscription only starts its flows once it listens for a signal.
+        - interface: org.freedesktop.DBus.Properties
+          signals:
+            - signal: PropertiesChanged
+          methods:
+            - method: GetAll
+        - interface: org.mpris.MediaPlayer2.Player
+          mqtt_command_topic: dbus2mqtt/framework/mpris/command
+          methods:
+            - method: Play
+            - method: Pause
+            - method: Next
+            - method: Previous
+            - method: SetPosition
+      flows:
+        # Polled: players such as Ferrosonic re-send their whole state every half second.
+        - name: publish player
+          triggers:
+            - type: schedule
+              interval: {seconds: 2}
+          actions:
+            # The playing player wins, then the last one shown; browsers never count as music.
+            - type: context_set
+              global_context:
+                player: >-
+                  {%- set ns = namespace(names=[], playing='') -%}
+                  {%- for name in dbus_list('org.mpris.MediaPlayer2.*') if 'chromium' not in name and 'firefox' not in name -%}
+                    {%- set ns.names = ns.names + [name] -%}
+                    {%- if not ns.playing and dbus_property_get(name, '/org/mpris/MediaPlayer2', 'org.mpris.MediaPlayer2.Player', 'PlaybackStatus') == 'Playing' -%}
+                      {%- set ns.playing = name -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {{ ns.playing or (player if player is defined and player in ns.names else ns.names | first | default('')) }}
+            - type: mqtt_publish
+              topic: dbus2mqtt/framework/mpris/state
+              payload_type: json
+              payload_template: >-
+                {%- if player -%}
+                  {{ {'bus_name': player} | combine(dbus_call(player, '/org/mpris/MediaPlayer2', 'org.freedesktop.DBus.Properties', 'GetAll', ['org.mpris.MediaPlayer2.Player'])) }}
+                {%- else -%}
+                  {{ {'PlaybackStatus': 'Off'} }}
+                {%- endif -%}

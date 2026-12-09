@@ -96,6 +96,7 @@
         ferrosonic-ng = pkgs.callPackage ./pkgs/ferrosonic-ng { };
         mcp-victorialogs = pkgs.callPackage ./pkgs/mcp-victorialogs { };
         mcp-victoriametrics = pkgs.callPackage ./pkgs/mcp-victoriametrics { };
+        dbus2mqtt = pkgs.callPackage ./pkgs/dbus2mqtt { };
         wayfinder-maps = pkgs.callPackage ./pkgs/wayfinder-maps { };
         tern = pkgs.callPackage ./pkgs/tern { };
         wluma = pkgs.callPackage ./pkgs/wluma { };

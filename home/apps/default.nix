@@ -5,6 +5,7 @@
     ./mpv.nix
     ./aerc.nix
     ./kdeconnect.nix
+    ./dbus2mqtt
     ./tern.nix
   ];
 
