@@ -9,10 +9,21 @@ let
     url = "https://github.com/doitsujin/dxvk/releases/download/v3.0.1/dxvk-3.0.1.tar.gz";
     hash = "sha256-QbONVwrzjj1pW3KEKdJ8BiP5Cs9aQ/UIC0TaEhcioSs=";
   };
+  # GStreamer's HTTPS source needs a GIO TLS backend to stream lesson videos.
+  bottles = pkgs.bottles.override { extraLibraries = p: [ p.glib-networking ]; };
 in
 {
-  # GStreamer's HTTPS source needs a GIO TLS backend to stream lesson videos.
-  home.packages = [ (pkgs.bottles.override { extraLibraries = p: [ p.glib-networking ]; }) ];
+  home.packages = [ bottles ];
+
+  xdg.desktopEntries.yousician = {
+    name = "Yousician";
+    exec = "${bottles}/bin/bottles-cli run -b Yousician -p YousicianApp";
+    icon = "com.usebottles.bottles";
+    categories = [
+      "Education"
+      "Music"
+    ];
+  };
 
   xdg.dataFile = {
     "bottles/runners/wine-proton-11.0-1-amd64".source = runner;
