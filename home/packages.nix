@@ -12,6 +12,7 @@ in
   home.sessionVariables.KROKI_ENDPOINT = "https://kroki.nahsi.dev";
 
   home.packages = [
+    localPkgs.feedback
     localPkgs.kroki-cli
     localPkgs.negpy
   ]

@@ -100,6 +100,7 @@
         wayfinder-maps = pkgs.callPackage ./pkgs/wayfinder-maps { };
         tern = pkgs.callPackage ./pkgs/tern { };
         wluma = pkgs.callPackage ./pkgs/wluma { };
+        feedback = pkgs.callPackage ./pkgs/feedback { };
         mcp-config = mcpConfig;
       };
 
