@@ -25,7 +25,7 @@ _: {
       workspace = "special:music silent";
     }
 
-    # Workspaces: Hermes 3, Super Productivity 4, Element 5, Slack 6.
+    # Workspaces: Hermes 3, Super Productivity 4, Element 5, Slack 6, Yousician 9.
     {
       match.class = "^hermes$";
       workspace = "3 silent";
@@ -41,6 +41,13 @@ _: {
     {
       match.class = "^slack$";
       workspace = "6 silent";
+    }
+    {
+      match = {
+        class = "^steam_proton$";
+        title = "^Yousician$";
+      };
+      workspace = "9 silent";
     }
   ];
 }

@@ -7,6 +7,7 @@
     ./kdeconnect.nix
     ./dbus2mqtt
     ./tern.nix
+    ./yousician.nix
   ];
 
   programs = {
