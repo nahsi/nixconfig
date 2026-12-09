@@ -10,7 +10,7 @@ let
   dock = "office_dock.device";
   dbus2mqtt = inputs.self.packages.${system}.dbus2mqtt;
 
-  # Office music and laptop state reach Home Assistant only while docked at the office desk.
+  # Runs only while docked at the office desk.
   bridge = description: config: {
     Unit = {
       Description = description;

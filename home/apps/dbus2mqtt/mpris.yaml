@@ -7,7 +7,7 @@ dbus:
     - bus_name: org.mpris.MediaPlayer2.*
       path: /org/mpris/MediaPlayer2
       interfaces:
-        # A subscription only starts its flows once it listens for a signal.
+        # Flows start only once a signal is subscribed.
         - interface: org.freedesktop.DBus.Properties
           signals:
             - signal: PropertiesChanged
@@ -21,14 +21,16 @@ dbus:
             - method: Next
             - method: Previous
             - method: SetPosition
+          properties:
+            - property: Volume
       flows:
-        # Polled: players such as Ferrosonic re-send their whole state every half second.
+        # Polled: Ferrosonic resends its whole state every 0.5 s.
         - name: publish player
           triggers:
             - type: schedule
               interval: {seconds: 2}
           actions:
-            # The playing player wins, then the last one shown; browsers never count as music.
+            # Playing player first, then the last one; browsers never count.
             - type: context_set
               global_context:
                 player: >-

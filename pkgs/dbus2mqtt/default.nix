@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-kbS+om7ssHgIniG1XwT2Viw7khjLUYYI4Wdh6pYkt4Q=";
   };
 
-  # Upstream connects in plain text only; the broker is reachable from the LAN over TLS only.
+  # Upstream has no TLS; the broker accepts only TLS.
   patches = [ ./mqtt-tls.patch ];
 
   env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hatch-vcs
   ];
 
-  # Upstream pins exact versions; nixpkgs carries neighbouring releases.
+  # Upstream pins exact versions.
   pythonRelaxDeps = true;
 
   dependencies =

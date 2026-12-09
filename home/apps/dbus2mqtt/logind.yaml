@@ -7,12 +7,12 @@ dbus:
     - bus_name: org.freedesktop.login1
       path: /org/freedesktop/login1
       interfaces:
-        # A subscription only starts its flows once it listens for a signal.
+        # Flows start only once a signal is subscribed.
         - interface: org.freedesktop.DBus.Properties
           signals:
             - signal: PropertiesChanged
       flows:
-        # logind sends no change signal for BlockInhibited, so it is polled.
+        # BlockInhibited has no change signal.
         - name: publish inhibitors
           triggers:
             - type: schedule
