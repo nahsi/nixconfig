@@ -45,7 +45,17 @@
   };
   symbolPreset = "nerd";
   display = {
-    showTokenUsage = true;
+    usage.items = [
+      "turn.time"
+      "turn.tokens"
+      "turn.cost"
+      "request.stamp"
+      "request.input"
+      "request.output"
+      "request.cache"
+      "request.ttft"
+      "request.rate"
+    ];
     cacheMissMarker = true;
     subagentLivePreview = true;
   };
@@ -63,7 +73,6 @@
   };
   secrets.enabled = true;
   dev.autoqaConsent = "denied";
-  eval.autoBackground.enabled = true;
   bashInterceptor.enabled = true;
   astGrep.enabled = true;
   find.enabled = "on";
