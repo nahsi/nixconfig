@@ -10,6 +10,7 @@ let
     "film" = "media/film";
     "downloads" = "downloads";
     "games/PS2" = "games/PS2";
+    "scans" = "data/scans";
   };
 in
 {
