@@ -10,6 +10,44 @@ let
   target = config.services.wluma.systemd.target;
   dock = "office_dock.device";
 
+  # Percent cut from the level set with the brightness keys, by room lux.
+  roomLight = {
+    capturer = "none";
+    predictor.manual.points = [
+      {
+        als = 0;
+        luma = 0;
+        reduction = 90;
+      }
+      {
+        als = 5;
+        luma = 0;
+        reduction = 85;
+      }
+      {
+        als = 50;
+        luma = 0;
+        reduction = 70;
+      }
+      {
+        als = 300;
+        luma = 0;
+        reduction = 40;
+      }
+      {
+        als = 2500;
+        luma = 0;
+        reduction = 0;
+      }
+      # Keeps sunlight readings from interpolating back toward the dim end.
+      {
+        als = 100000;
+        luma = 0;
+        reduction = 0;
+      }
+    ];
+  };
+
   als-mqtt = pkgs.writers.writePython3Bin "wluma-als-mqtt" {
     libraries = [ pkgs.python3Packages.aiomqtt ];
   } ./als-mqtt.py;
@@ -21,22 +59,26 @@ in
     # Idle dim one minute before hypridle locks (hyprland/services.nix).
     settings.idle.timeout = 540;
     # Gamma off: wluma sets brightness only, no colour temperature or software dimming.
-    # Capturer pinned: on auto, a capture that misses its 5 s startup (output waking or
-    # replugged) falls back to the ScreenCast portal, which pops Hyprland's share picker.
+    # Manual predictor: the adaptive one compromised between old points and pulled
+    # brightness away from what was just set.
     settings.output = {
       backlight = [
-        {
-          name = "eDP-1";
-          gamma = false;
-          capturer = "ext-image-copy-capture-v1";
-        }
+        (
+          roomLight
+          // {
+            name = "eDP-1";
+            gamma = false;
+          }
+        )
       ];
       ddcutil = [
-        {
-          name = "DP-3";
-          gamma = false;
-          capturer = "ext-image-copy-capture-v1";
-        }
+        (
+          roomLight
+          // {
+            name = "DP-3";
+            gamma = false;
+          }
+        )
       ];
     };
   };
