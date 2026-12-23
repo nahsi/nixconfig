@@ -1,10 +1,10 @@
 {
   modelRoles = {
-    default = "anthropic/claude-opus-5-5";
+    default = "anthropic/claude-opus-5-6";
     slow = "anthropic/claude-fable-5-2";
     plan = "openai-codex/gpt-6.2-astra";
     task = "openai-codex/gpt-6.2-sol";
-    reviewer = "anthropic/claude-fable-5-2";
+    reviewer = "anthropic/claude-opus-5-6";
     smol = "openai-codex/gpt-6.2-sol";
     tiny = "local/lfm2.5-230m";
     advisor = "openai-codex/gpt-6.2-astra";
