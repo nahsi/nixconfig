@@ -99,10 +99,7 @@ in
       PartOf = [ target ];
       BindsTo = [ dock ];
     };
-    Install.WantedBy = [
-      target
-      dock
-    ];
+    Install.WantedBy = [ dock ];
     Service = {
       ExecStart = builtins.concatStringsSep " " [
         "${als-mqtt}/bin/wluma-als-mqtt"

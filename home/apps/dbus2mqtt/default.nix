@@ -17,10 +17,7 @@ let
       After = [ dock ];
       BindsTo = [ dock ];
     };
-    Install.WantedBy = [
-      "default.target"
-      dock
-    ];
+    Install.WantedBy = [ dock ];
     Service = {
       ExecStart = pkgs.writeShellScript "dbus2mqtt" ''
         MQTT__PASSWORD=$(< ${osConfig.age.secrets.mqtt-framework.path}) \
