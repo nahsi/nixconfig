@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   programs.ashell = {
     enable = true;
@@ -21,6 +21,7 @@
         ];
         center = [ "MediaPlayer" ];
         right = [
+          "Pomodoro"
           "SystemInfo"
           "KeyboardLayout"
           [
@@ -41,6 +42,21 @@
         menu_visualizer = true;
         visualizer_framerate = 30;
       };
+
+      CustomModule = [
+        {
+          name = "Pomodoro";
+          icon = "🍅";
+          listen_cmd = "tomat-task bar";
+          command = "tomat toggle";
+          icons = {
+            "^work" = "🍅";
+            "^idle" = "🍅";
+            "^break" = "🍵";
+            "^long-break" = "🍵";
+          };
+        }
+      ];
 
       workspaces = {
         indicator_format = "NameAndIcons";
@@ -169,6 +185,11 @@
       };
     };
   };
+
+  # ashell watches the store path behind the config symlink, so hot reload never fires.
+  systemd.user.services.ashell.Unit.X-Restart-Triggers = [
+    "${config.xdg.configFile."ashell/config.toml".source}"
+  ];
 
   home.packages = [ pkgs.cava ];
 }
